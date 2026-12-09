@@ -1,41 +1,1062 @@
 <!doctype html>
 <html lang="en-GB">
+<!--
+  ==========================================================================
+  TO ADD AN OFFER
+  --------------------------------------------------------------------------
+  Copy one whole <article class="offer">…</article> block in the #offers
+  section (not the one marked offer--core: that class rules the main offer round
+  in black), then change:
+    - id="offer-…"            (unique, used for links)
+    - data-cat="…"            (websites | enquiries | admin | later)
+    - the text inside, and the data-ask="…" name on its button
+  Then add the same name as an <option> in the contact form’s
+  "What do you need help with?" list. The filter counts and the numbers on
+  the slips (01, 02, 03…) update by themselves.
+
+  TO CHANGE THE DRAWING AT THE TOP
+  --------------------------------------------------------------------------
+  The example jobs are the five <div class="board__row"> lines in the first
+  section. Change the words freely, and add or remove rows: the wires redraw
+  themselves. Each row says where it came from with data-from="web", "phone"
+  or "email"; keep rows from the same place next to each other. Names of up
+  to about 22 letters fit on one line on every screen.
+  The story it plays uses the first two rows: data-row="patio" is the enquiry
+  that arrives and data-row="paving" is the quote that is chased. Change
+  their words as you like, but keep those two markers.
+  ==========================================================================
+-->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="BruteeWorks redesigns websites for UK local trades. See the founding-client price and practical help with admin follow-up.">
-  <title>Website redesign for UK trades | BruteeWorks</title>
-  <link rel="stylesheet" href="/styles.css">
+  <title>AI consulting and websites for local firms | Jake Taylor Automation Consultancy</title>
+  <meta name="description" content="Fixed-price websites, enquiry follow-up and job-software setup for trades and local firms around Nuneaton, Hinckley, Atherstone and Tamworth. Written scope first. No promises I can’t keep.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jake Taylor Automation Consultancy">
+  <meta property="og:title" content="AI consulting for businesses too busy for AI">
+  <meta property="og:description" content="Small, fixed-price jobs with a written scope: websites, enquiry and quote follow-up, and job-software setup for trades and local firms.">
+  <meta property="og:url" content="https://bruteeworks.com/">
+  <meta property="og:image" content="https://bruteeworks.com/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI consulting for businesses too busy for AI. A diagram of enquiries routed onto one board.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bruteeworks.com/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <!-- The two font files the first screen needs, fetched early. -->
+  <link rel="preload" href="assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Tells the stylesheet that scripts are running, so the phone menu and the offer
+       filters (which need a script) are only tucked away when they will work. -->
+  <script>document.documentElement.className = "js";</script>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="draft-v1">
+
+<!-- id="top" is where "Back to top" and your name in the header lead. It has to be on the
+     page itself: the header stays at the top of the screen, so a link to the header goes nowhere. -->
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a class="brand" href="/" data-brand>BruteeWorks</a>
-    <nav aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/services.html">Services</a><a href="/how-it-works.html">How it works</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav>
-  </header>
-  <main id="main" tabindex="-1"><section class="hero">
-    <div><h1>Website redesign for UK trades</h1>
-      <p class="lede">Make it easy for customers to see your work, call you or ask for a quote from their phone.</p>
-      <p>For roofers, plumbers, electricians, builders and other local trades with an existing website.</p>
-      <a class="button" href="/services.html#redesign">See what the redesign includes</a>
+
+  <!-- Icons (inline, no network requests) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-tick" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M3 6l7 5 7-5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 20 20"><path d="M6.6 3.2l1.6 3.6-1.6 1.5a9.4 9.4 0 005.1 5.1l1.5-1.6 3.6 1.6v2.2a1.4 1.4 0 01-1.5 1.4A13 13 0 013 4.7 1.4 1.4 0 014.4 3.2z"/></symbol>
+    <symbol id="i-form" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6.5 7.5h7M6.5 10.5h7M6.5 13.5h3.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.2l2.6 1.6"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 20 20"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1"/><path d="M4 3.5v3.2h3.2"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap site-header__in">
+      <a class="brand" href="#top" aria-label="Jake Taylor Automation Consultancy, home page">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#000000"/>
+          <path d="M9 16.5l4.6 4.6L23 11.5" fill="none" stroke="#ff5c0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__text"><span class="brand__name">Jake Taylor</span> <span class="brand__sub">Automation Consultancy</span></span>
+      </a>
+
+      <!-- On a phone or tablet this button joins the header once the two big buttons at
+           the top of the page have scrolled out of sight (main.js does that), so the
+           main action is always one tap away. On a narrow phone your name makes room
+           for it and the tick stands alone. To leave it out, delete the line below. -->
+      <a class="btn btn--primary btn--sm header-ask" href="#contact">Ask for a scope check</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="i nav-toggle__open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="i nav-toggle__close" aria-hidden="true"><use href="#i-cross"/></svg>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#ai">AI, honestly</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="#contact">Ask for a scope check</a>
+      </nav>
     </div>
-    <aside class="founding" aria-label="Founding-client offer">
-  <p class="offer-label">Founding-client price</p>
-  <h2>3 founding-client places at £195</h2>
-  <p><strong>Standard redesign price: £495</strong><br>Founding-client price: £195 for the agreed redesign. Once the 3 places are taken, new projects are quoted at £495.</p>
-  <p>We write down the fixed scope before starting. Half is paid up front and half when the site goes live. In return for the lower price, you agree to:</p>
-  <ul class="terms"><li>a written testimonial in your own words, which you approve before we publish it</li><li>a short before-and-after case study for our website</li><li>introductions to 2 businesses that could use the same work</li><li>reply to draft pages within 3 working days, so the project stays on schedule</li></ul>
-  <p><strong>Earn it back:</strong> for each business you introduce that goes ahead at the standard £495, we refund £50 of your fee, up to the full £195.</p>
-  <p>We label the published testimonial and case study “Founding-client project, discounted price”. A public review is entirely optional and is not part of the deal.</p>
-  <a class="button" href="/contact.html?interest=founding-client#enquiry">Ask about a founding-client place</a>
-</aside>
-  </section>
-  <section><h2>Help with the admin that follows</h2><div class="offers">
-  <article><h3>Enquiry and quote follow-up</h3><p>Bring website enquiries into one queue and see which quotes still need a reply. The owner checks the current quote and reply status, reviews each draft and manually sends each message.</p></article>
-  <article><h3>Invoice chasing</h3><p>See which invoices need attention and prepare reminders for review. Check payment status before sending so you can skip anything already paid or disputed.</p></article>
-  <article><h3>Lead reactivation</h3><p>Sort past enquiries and quiet leads so you can see who is worth following up with. Use only contacts you’re permitted to message, honour opt-outs and review the wording before anything goes out.</p></article>
-</div></section>
-  <section class="area"><h2>Based around local trades</h2><p>Local focus: Nuneaton, Hinckley, Atherstone, Tamworth and nearby areas. The redesign is for trades across the UK.</p><a href="/how-it-works.html">See how a project works</a></section></main>
-  <footer><p>BruteeWorks</p><a href="/privacy.html">Privacy notice</a></footer>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- The border of the drawing sheet, with its grid letters and numbers. Decoration
+           only (wide screens), so it is hidden from screen readers. -->
+      <div class="hero__frame" aria-hidden="true">
+        <div class="hero__refs hero__refs--across"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="hero__refs hero__refs--down"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <!-- class="mark" puts the orange marker stroke under those words. -->
+          <h1 id="hero-title"><span>AI consulting</span> <br><span>for businesses</span> <br><span><span class="mark">too busy</span> for AI.</span></h1>
+          <p class="lede">I help landscapers, plumbers, electricians and other <span class="nb">owner-led</span> local firms sort out enquiries, quote <span class="nb">follow-up</span>, job software and websites, as small <span class="nb">fixed-price</span> jobs with a written scope. AI where it earns its place. Plain tools where it doesn’t.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#offers">See the starting offers</a>
+            <a class="btn btn--ghost" href="#contact">Ask for a scope check</a>
+          </div>
+          <p class="hero__note">A scope check is a free look at what’s going wrong. Offers start at £49. Founding 5 websites: £0 to build, then £79 a month. <span class="nb">No long contract.</span></p>
+        </div>
+
+        <!-- The drawing: enquiries routed onto one board. main.js draws the wires between
+             the three sources and the rows, plays the short story (an enquiry arrives and is
+             given an owner, a status and a next step), and turns each source into a button.
+             Screen readers get the sentence below instead of the picture. -->
+        <figure class="flow" data-flow aria-labelledby="flow-title">
+          <p class="sr-only">Diagram: enquiries from a web form, the phone and email are routed onto one board, where each one has an owner, a status and a next step. A follow-up rule chases quiet quotes on day 3 and day 7, and stops when the customer replies. The names shown are example data.</p>
+          <div class="flow__stage">
+            <svg class="flow__wires" aria-hidden="true" focusable="false"></svg>
+            <ul class="flow__sources" aria-label="Where enquiries come from">
+              <li class="flow__node" data-source="web"><span class="flow__box"><svg class="i" aria-hidden="true"><use href="#i-form"/></svg>Web form</span></li>
+              <li class="flow__node" data-source="phone"><span class="flow__box"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Phone</span></li>
+              <li class="flow__node" data-source="email"><span class="flow__box"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</span></li>
+            </ul>
+            <!-- data-widest (on the strip and on the two rows the story changes) lists the
+                 wordings that will be shown there, so the stylesheet can keep that column
+                 wide enough for the longest and nothing moves when the words change.
+                 main.js rewrites these lists from its own words, so you need not keep
+                 them in step by hand. -->
+            <div class="board" aria-hidden="true">
+              <div class="board__bar" data-widest="2 need action today&#10;1 needs action today&#10;All caught up">
+                <span class="board__title">Enquiries this week</span>
+                <span class="board__meta" data-board-meta>2 need action today</span>
+              </div>
+              <div class="board__cols"><span>Job and next step</span><span>Status</span><span>Owner</span></div>
+              <div class="board__row" data-row="patio" data-from="web" data-widest="New&#10;Replied">
+                <div class="board__job"><b>Patio and steps</b><span data-sub>Reply due today</span></div>
+                <span class="pill pill--new" data-pill>New</span>
+                <span class="avatar">S</span>
+              </div>
+              <div class="board__row" data-row="paving" data-from="web" data-widest="Follow-up due&#10;Follow-up sent">
+                <div class="board__job"><b>Block paving repair</b><span data-sub>Chase due today</span></div>
+                <span class="pill pill--due" data-pill>Follow-up due</span>
+                <span class="avatar avatar--b">D</span>
+              </div>
+              <div class="board__row" data-from="phone">
+                <div class="board__job"><b>Driveway resurfacing</b><span>Site visit Thu 10:00</span></div>
+                <span class="pill pill--booked">Visit booked</span>
+                <span class="avatar avatar--b">D</span>
+              </div>
+              <div class="board__row" data-from="phone">
+                <div class="board__job"><b>Decking and lighting</b><span>Deposit paid</span></div>
+                <span class="pill pill--won">Won</span>
+                <span class="avatar">S</span>
+              </div>
+              <div class="board__row" data-from="email">
+                <div class="board__job"><b>Garden fencing, 18&nbsp;m</b><span>Follow-up goes Friday</span></div>
+                <span class="pill">Quote sent</span>
+                <span class="avatar">S</span>
+              </div>
+            </div>
+            <div class="flow__rule" data-rule aria-hidden="true">
+              <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+              <p><b>Follow-up rule</b> Day 3, then day 7. Stops the moment the customer replies.</p>
+            </div>
+          </div>
+          <span id="flow-hint" data-flow-hint hidden>Shows which of the example enquiries came in this way.</span>
+          <p class="sr-only" role="status" data-flow-said></p>
+          <figcaption class="flow__caption">
+            <span class="flow__dim" id="flow-title">Every enquiry gets an owner, a status and a next step</span>
+            <span class="flow__sample">Example data, not real customers.</span>
+            <!-- data-widest is the longer of this button's two wordings ("Stop" and "Play it
+                 again", which main.js swaps). The stylesheet keeps the button that wide, so
+                 nothing on the page moves when the words change. -->
+            <button class="flow__replay" type="button" aria-label="Play it again: replays the diagram’s short animation" hidden><svg class="i" aria-hidden="true"><use href="#i-replay"/></svg><span data-flow-label data-widest="Play it again">Play it again</span></button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ PROMISES ============================ -->
+    <div class="promises">
+      <div class="wrap">
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg>Written scope before any work starts</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg>Fixed price, agreed first</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg>Your accounts and files stay yours</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg>No promises I can’t keep</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================ STARTING POINTS ============================ -->
+    <section class="section" aria-labelledby="starts-title">
+      <div class="wrap">
+        <div class="shead">
+          <h2 id="starts-title">One thing that keeps going wrong.</h2>
+          <p class="lede">You don’t need a big overhaul. Most jobs start with one of these, and end with it sorted.</p>
+        </div>
+
+        <div class="starts">
+          <a class="start" href="#offer-enquiry-follow-up">
+            <svg class="start__pic" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M14 38h10l3 6h10l3-6h10v12a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" pathLength="1"/>
+              <path d="M32 9v21M26 24l6 6 6-6" pathLength="1"/>
+              <path d="M9 13l11 13M20 18.5V26h-7.5" pathLength="1"/>
+              <path class="pic-accent" d="M55 13L44 26M44 18.5V26h7.5" pathLength="1"/>
+            </svg>
+            <p class="start__q">Enquiries arrive from every direction, quotes go quiet, and nobody’s sure who’s replied.</p>
+            <span class="start__go">Enquiry &amp; Quote Follow-up Setup</span>
+          </a>
+          <a class="start" href="#offer-software-setup">
+            <svg class="start__pic" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="9" y="11" width="46" height="42" rx="3" pathLength="1"/>
+              <path d="M9 20h46M17 29h30M17 37h30" pathLength="1"/>
+              <circle class="pic-knob" cx="39" cy="29" r="3.2" pathLength="1"/>
+              <circle class="pic-knob" cx="25" cy="37" r="3.2" pathLength="1"/>
+              <path class="pic-accent" d="M17 45h30" stroke-dasharray="3 4"/>
+            </svg>
+            <p class="start__q">You’re paying for job software that’s only half set up.</p>
+            <span class="start__go">Job-Management Software Setup or Rescue</span>
+          </a>
+          <a class="start" href="#offer-founding-5">
+            <svg class="start__pic" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="7" y="11" width="40" height="42" rx="3" pathLength="1"/>
+              <path d="M7 20h40M14 28h26M14 35h18" pathLength="1"/>
+              <rect x="14" y="42" width="13" height="5" rx="1" pathLength="1"/>
+              <path class="pic-accent" d="M31 44.5h16M52 40.5l6 8M58 40.5l-6 8" pathLength="1"/>
+            </svg>
+            <p class="start__q">Your website doesn’t show what you actually do, or the form doesn’t reach anyone.</p>
+            <span class="start__go">Founding 5 Website</span>
+          </a>
+          <a class="start" href="#offer-one-task-starter">
+            <svg class="start__pic" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="15" y="12" width="34" height="42" rx="3" pathLength="1"/>
+              <path d="M26 8.5h12v7H26zM22 27l3 3 5-6M35 27.5h8M22 37l3 3 5-6M35 37.5h8" pathLength="1"/>
+              <rect class="pic-accent" x="22" y="44" width="6" height="6" rx="1" pathLength="1"/>
+              <path class="pic-accent" d="M35 47h8" stroke-dasharray="3 4"/>
+            </svg>
+            <p class="start__q">One small admin job keeps slipping, and it isn’t worth a big project.</p>
+            <span class="start__go">One-Task Starter</span>
+          </a>
+        </div>
+        <p class="starts__aside">None of these costing you work? Then you may not need me, and I’ll tell you so.</p>
+      </div>
+    </section>
+
+    <!-- ============================ OFFERS ============================ -->
+    <section class="section section--tint" id="offers" aria-labelledby="offers-title">
+      <div class="wrap">
+        <div class="shead">
+          <h2 id="offers-title">Small jobs with clear edges.</h2>
+          <p class="lede">Every offer open today has a fixed price and clear edges. You can see what’s included, and what isn’t, before you get in touch.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter offers by type">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All offers</button>
+          <button class="chip" type="button" data-filter="websites" aria-pressed="false">Websites</button>
+          <button class="chip" type="button" data-filter="enquiries" aria-pressed="false">Enquiries &amp; quotes</button>
+          <button class="chip" type="button" data-filter="admin" aria-pressed="false">Software &amp; admin</button>
+          <button class="chip" type="button" data-filter="later" aria-pressed="false">Opening later</button>
+        </div>
+        <p class="sr-only" id="offers-status" role="status" aria-live="polite"></p>
+
+        <div class="offers">
+          <div class="offers__cols" aria-hidden="true"><span>Offer</span><span>What you get</span><span>Price</span></div>
+
+          <!-- ───────── Websites ───────── -->
+          <article class="offer offer--core" id="offer-founding-5" data-cat="websites">
+            <div class="offer__top"><span class="tag">Websites</span> <span class="badge badge--core">Founding 5</span></div>
+            <h3>Founding 5 Website</h3>
+            <p class="offer__line">A new website for your trade business, built first and shown to you live. You pay nothing until you’ve seen it and said yes. For the first 5 UK trade businesses only.</p>
+            <div class="offer__price">
+              <p class="price"><span class="price__from">£0 to build, then</span> <span class="price__amt">£79</span> <span class="price__unit">a month, cancel any time</span></p>
+              <p class="offer__meta">Live within 7 days of your approval</p>
+            </div>
+            <ul class="ticks">
+              <li>£0 build fee: nothing paid until you’ve approved the site live</li>
+              <li>No contract. Cancel any time</li>
+              <li>The site, words and domain are yours from day one</li>
+              <li>Don’t like it? Don’t pay. You owe nothing</li>
+            </ul>
+            <details class="scope">
+              <summary>Full scope and what’s not included</summary>
+              <div class="scope__body">
+                <h4>Included in the £79 a month</h4>
+                <ul class="ticks">
+                  <li>Hosting, kept running and secure</li>
+                  <li>Small edits, up to 30 minutes a month</li>
+                  <li>Your Google Business Profile tidied, plus one post on it each month</li>
+                  <li>Local search basics: page titles, sitemap and accurate business details</li>
+                  <li>A plain-English report each month</li>
+                </ul>
+                <h4>The website itself</h4>
+                <ul class="ticks">
+                  <li>Up to five pages, such as Home, Services, Work &amp; Proof, About and Contact, plus a privacy-notice page and a “page not found” page</li>
+                  <li>Up to five services described on the Services page</li>
+                  <li>Layout and light editing of your content: up to about 1,500 words and 20 photos</li>
+                  <li>One enquiry form, tested so messages arrive, with phone and email shown as alternatives</li>
+                  <li>Built for phones first, and checked at phone, tablet and desktop sizes</li>
+                  <li>Handover: logins, recovery instructions and who looks after what</li>
+                </ul>
+                <h4>The promise</h4>
+                <p>I build the site and show it to you live before you pay anything. If you don’t like it, you don’t pay and you owe nothing.</p>
+                <h4>Rather pay once?</h4>
+                <p>The same website for £395, paid once, with care at £29 a month if you want it.</p>
+                <h4>Not included</h4>
+                <ul class="crosses">
+                  <li>Online shops, memberships or complex booking systems</li>
+                  <li>Branding, photography or large amounts of new copywriting</li>
+                  <li>Advertising or paid search campaigns</li>
+                  <li>Legal drafting: you supply the wording for your privacy notice</li>
+                  <li>Ranking, traffic or enquiry guarantees</li>
+                </ul>
+                <h4>What I need from you</h4>
+                <p>The facts about your services and areas, photos and reviews you have permission to use, and one person to say yes or no to the finished site.</p>
+              </div>
+            </details>
+            <div class="offer__foot">
+              <a class="btn btn--primary" href="#contact-form" data-ask="Founding 5 Website">Ask about this</a>
+            </div>
+          </article>
+
+          <article class="offer" id="offer-website-upgrade" data-cat="websites">
+            <div class="offer__top"><span class="tag">Websites</span></div>
+            <h3>Website &amp; <span class="nb">Enquiry-Route</span> Upgrade</h3>
+            <p class="offer__line">Keep the site you have. Fix what’s stopping people understanding your services or getting an enquiry through to you.</p>
+            <div class="offer__price">
+              <p class="price"><span class="price__amt price__amt--text">Fixed quote</span> <span class="price__unit">after a scope check</span></p>
+              <p class="offer__meta">Priced on the exact pages and fixes listed</p>
+            </div>
+            <ul class="ticks">
+              <li>Exact pages and fixes listed up front</li>
+              <li>Enquiry route repaired and tested</li>
+              <li>Mobile and form checks</li>
+              <li>No forced rebuild</li>
+            </ul>
+            <details class="scope">
+              <summary>Full scope and what’s not included</summary>
+              <div class="scope__body">
+                <h4>Included</h4>
+                <ul class="ticks">
+                  <li>A written list of the exact pages and functions being changed</li>
+                  <li>Clearer services, areas and contact details, using facts you supply</li>
+                  <li>Your enquiry form or contact route repaired and tested for delivery</li>
+                  <li>Mobile, accessibility and function checks on the pages I touch</li>
+                  <li>Handover notes on what changed</li>
+                </ul>
+                <h4>Not included</h4>
+                <ul class="crosses">
+                  <li>A full rebuild, unless we agree one</li>
+                  <li>Follow-up automation, which is the Enquiry &amp; Quote Follow-up Setup</li>
+                  <li>Advertising, branding, online shops or ongoing maintenance</li>
+                  <li>Ranking, traffic or enquiry guarantees</li>
+                </ul>
+                <h4>What I need from you</h4>
+                <p>Access to your current website and the person who can approve changes.</p>
+              </div>
+            </details>
+            <div class="offer__foot">
+              <a class="btn btn--ghost" href="#contact-form" data-ask="Website &amp; Enquiry-Route Upgrade">Ask about this</a>
+            </div>
+          </article>
+
+          <!-- ───────── Enquiries & quotes ───────── -->
+          <article class="offer" id="offer-enquiry-follow-up" data-cat="enquiries">
+            <div class="offer__top"><span class="tag">Enquiries &amp; quotes</span> <span class="badge badge--core">Core offer</span></div>
+            <h3>Enquiry &amp; Quote Follow-up Setup</h3>
+            <p class="offer__line">A clear process for website enquiries and outstanding quotes, so your team can see who needs a reply, what happens next and which jobs are still open.</p>
+            <div class="offer__price">
+              <p class="price"><span class="price__from">From</span> <span class="price__amt">£900</span> <span class="price__unit">one-off</span></p>
+              <p class="offer__meta">One enquiry source, one system</p>
+            </div>
+            <ul class="ticks">
+              <li>Every enquiry gets an owner, a status and a next step</li>
+              <li>A short follow-up sequence you’ve approved</li>
+              <li>One view of everything still open</li>
+              <li>Tested, with a written handover</li>
+            </ul>
+            <details class="scope">
+              <summary>Full scope and what’s not included</summary>
+              <div class="scope__body">
+                <h4>Included</h4>
+                <ul class="ticks">
+                  <li>One enquiry source, such as your website form, feeding one system you already use</li>
+                  <li>One factual acknowledgement message</li>
+                  <li>A named owner, status and next action for each enquiry</li>
+                  <li>A short, approved follow-up sequence for eligible enquiries or quotes</li>
+                  <li>A simple view of outstanding work</li>
+                  <li>Testing, including duplicates, failed deliveries and what happens when a customer replies or opts out</li>
+                  <li>Instructions and handover for your team</li>
+                </ul>
+                <h4>How the automation is kept safe</h4>
+                <p>Follow-ups run on rules you approve and stop when a customer replies, objects, accepts or declines. AI may summarise or draft for you to review. It never invents prices, availability or promises.</p>
+                <h4>Not included</h4>
+                <ul class="crosses">
+                  <li>Lead generation or guaranteed sales</li>
+                  <li>Capturing enquiries from every channel at once</li>
+                  <li>Moving your whole customer database</li>
+                  <li>Automatic quoting, negotiating or taking payments</li>
+                  <li>Ongoing support, unless we agree it separately</li>
+                </ul>
+                <h4>What I need from you</h4>
+                <p>Access to the system you use, the wording you’re happy to send and someone who owns the process day to day.</p>
+              </div>
+            </details>
+            <div class="offer__foot">
+              <a class="btn btn--primary" href="#contact-form" data-ask="Enquiry &amp; Quote Follow-up Setup">Ask about this</a>
+            </div>
+          </article>
+
+          <article class="offer" id="offer-quiet-customer-emails" data-cat="enquiries">
+            <div class="offer__top"><span class="tag">Enquiries &amp; quotes</span></div>
+            <h3>Quiet Customer Email Pack</h3>
+            <p class="offer__line">Short, polite emails for past customers and old enquiries that have gone quiet, written from your facts and ready for you to check and send.</p>
+            <div class="offer__price">
+              <p class="price"><span class="price__amt">£49</span> <span class="price__unit">fixed price</span></p>
+              <p class="offer__meta">Writing only. You stay in control of sending</p>
+            </div>
+            <ul class="ticks">
+              <li>Plain English, in your voice</li>
+              <li>Based only on facts you supply</li>
+              <li>You review and send from your own account</li>
+            </ul>
+            <details class="scope">
+              <summary>Full scope and what’s not included</summary>
+              <div class="scope__body">
+                <h4>Included</h4>
+                <ul class="ticks">
+                  <li>Five short, ready-to-send email drafts</li>
+                  <li>Wording built only from what you tell me, with no invented offers or claims</li>
+                  <li>A footer line pointing readers to your privacy information</li>
+                </ul>
+                <h4>Not included</h4>
+                <ul class="crosses">
+                  <li>Sending the emails for you</li>
+                  <li>Finding, buying or building contact lists</li>
+                  <li>Reply-rate or sales promises</li>
+                </ul>
+                <h4>What I need from you</h4>
+                <p>A few facts about your business and what you’d like to say, plus your confirmation that these are your own contacts and you’re allowed to email them.</p>
+              </div>
+            </details>
+            <div class="offer__foot">
+              <a class="btn btn--ghost" href="#contact-form" data-ask="Quiet Customer Email Pack">Ask about this</a>
+            </div>
+          </article>
+
+          <!-- ───────── Software & admin ───────── -->
+          <article class="offer" id="offer-software-setup" data-cat="admin">
+            <div class="offer__top"><span class="tag">Software &amp; admin</span> <span class="badge">Easy first step</span></div>
+            <h3>Job-Management Software Setup or Rescue</h3>
+            <p class="offer__line">Your job-management software configured around your daily work, with the essential templates and steps organised and a handover your team can use.</p>
+            <div class="offer__price">
+              <p class="price"><span class="price__from">From</span> <span class="price__amt">£500</span> <span class="price__unit">one-off</span></p>
+              <p class="offer__meta">Configuration only, no custom code</p>
+            </div>
+            <ul class="ticks">
+              <li>One platform, set up properly</li>
+              <li>One quote template and one invoice template</li>
+              <li>Agreed job statuses and <span class="nb">built-in</span> reminders</li>
+              <li>Training and handover for named users</li>
+            </ul>
+            <details class="scope">
+              <summary>Full scope and what’s not included</summary>
+              <div class="scope__body">
+                <h4>Included</h4>
+                <ul class="ticks">
+                  <li>Essential account and workflow settings on one platform you already use, or one we agree</li>
+                  <li>One quote template and one invoice template</li>
+                  <li>A small agreed set of job statuses, plus the reminders the software already includes</li>
+                  <li>One training and handover package for named users</li>
+                  <li>A check that a realistic job moves through every stage correctly</li>
+                </ul>
+                <h4>Worth knowing</h4>
+                <p>If your software’s own onboarding or support would do this for free, I’ll tell you before you pay me.</p>
+                <h4>Not included</h4>
+                <ul class="crosses">
+                  <li>Custom integrations or API work</li>
+                  <li>Cleaning up or moving years of old data</li>
+                  <li>Accounting or tax advice</li>
+                  <li>Ongoing admin or unlimited training</li>
+                </ul>
+                <h4>What I need from you</h4>
+                <p>How you work now, who owns the account, the templates and business details you’ve approved, and who needs training.</p>
+              </div>
+            </details>
+            <div class="offer__foot">
+              <a class="btn btn--ghost" href="#contact-form" data-ask="Job-Management Software Setup or Rescue">Ask about this</a>
+            </div>
+          </article>
+
+          <article class="offer" id="offer-one-task-starter" data-cat="admin">
+            <div class="offer__top"><span class="tag">Software &amp; admin</span></div>
+            <h3>One-Task Starter</h3>
+            <p class="offer__line">Pick one admin job that keeps slipping, such as enquiries, bookings or chasing quotes, and get one simple tracker or checklist that sorts it.</p>
+            <div class="offer__price">
+              <p class="price"><span class="price__amt">£125</span> <span class="price__unit">fixed price</span></p>
+              <p class="offer__meta">One task, one tool, one guide</p>
+            </div>
+            <ul class="ticks">
+              <li>One narrow task, done properly</li>
+              <li>Set up in a tool you already have</li>
+              <li>A short guide anyone on the team can follow</li>
+            </ul>
+            <details class="scope">
+              <summary>Full scope and what’s not included</summary>
+              <div class="scope__body">
+                <h4>Included</h4>
+                <ul class="ticks">
+                  <li>One tracker, checklist or intake sheet for one task</li>
+                  <li>Set up in a tool you already use</li>
+                  <li>A short written guide</li>
+                </ul>
+                <h4>Typical examples</h4>
+                <p>An enquiry and visit tracker, a job-intake sheet, a booking-request checklist, a rebooking list or a quote-status board.</p>
+                <h4>Not included</h4>
+                <ul class="crosses">
+                  <li>Automation, integrations or new software</li>
+                  <li>More than one task</li>
+                  <li>Ongoing changes after handover</li>
+                </ul>
+                <h4>What I need from you</h4>
+                <p>Ten minutes describing how the task works today and where it goes wrong.</p>
+              </div>
+            </details>
+            <div class="offer__foot">
+              <a class="btn btn--ghost" href="#contact-form" data-ask="One-Task Starter">Ask about this</a>
+            </div>
+          </article>
+
+          <!-- ───────── Opening later ───────── -->
+          <article class="offer offer--later" id="offer-quote-preparation" data-cat="later">
+            <div class="offer__top"><span class="tag">AI-assisted</span> <span class="badge badge--later">Opening later</span></div>
+            <h3>Quote Preparation &amp; Admin Workflow</h3>
+            <p class="offer__line">Approved enquiry details and job notes turned into a structured quote draft, with missing details flagged. Final pricing and approval stay with you.</p>
+            <ul class="ticks">
+              <li>Drafts built from your template and price rules</li>
+              <li>Missing-information checks before anything moves on</li>
+              <li>A person approves every quote</li>
+            </ul>
+            <p class="offer__note">It won’t guess measurements, site conditions or prices, and a draft is never sent as a quote without your say-so.</p>
+            <!-- On a wide screen the stub says "Opening later" where a price would stand, and
+                 the small label beside the number is left out; on a phone or tablet it is the
+                 other way round. Only one of the two is ever shown or read out. -->
+            <div class="offer__price"><p class="price"><span class="price__amt price__amt--text">Opening later</span></p></div>
+            <div class="offer__foot">
+              <a class="btn btn--ghost" href="#contact-form" data-ask="Quote Preparation &amp; Admin Workflow (register interest)">Register interest</a>
+            </div>
+          </article>
+
+          <article class="offer offer--later" id="offer-call-capture" data-cat="later">
+            <div class="offer__top"><span class="tag">AI-assisted</span> <span class="badge badge--later">Opening later</span></div>
+            <h3>Managed Inbound Call Capture</h3>
+            <p class="offer__line">Overflow and out-of-hours enquiry capture with clear limits, and a person following up.</p>
+            <ul class="ticks">
+              <li>Inbound calls only, on one agreed number</li>
+              <li>Captures the details, then hands over to a person</li>
+              <li>Callers are told clearly what they’re speaking to</li>
+            </ul>
+            <p class="offer__note">Not for emergencies, outbound calling, or automatic prices and bookings.</p>
+            <div class="offer__price"><p class="price"><span class="price__amt price__amt--text">Opening later</span></p></div>
+            <div class="offer__foot">
+              <a class="btn btn--ghost" href="#contact-form" data-ask="Managed Inbound Call Capture (register interest)">Register interest</a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="smallprint">
+          <div>
+            <h3>What the prices cover</h3>
+            <p>Prices are fees for my work. They are <span class="nb">one-off</span>, apart from the Founding 5 Website’s £79 a month, which includes its hosting. Other <span class="nb">third-party</span> costs (domains, software subscriptions, messaging) are yours and billed to you directly, and you’ll see the full total in writing before you agree to anything.</p>
+          </div>
+          <div>
+            <h3>No long contracts</h3>
+            <p>A <span class="nb">one-off</span> job with a proper handover is a perfectly good ending. The Founding 5 Website runs month to month: cancel any time, and the site, words and domain stay yours. Any other ongoing care is agreed in writing first: what’s checked, how much time is included and how to cancel.</p>
+          </div>
+          <!-- Every word here is true of this site. If it is also how the websites you sell
+               are built, you could end the paragraph with a sentence saying so. -->
+          <div>
+            <h3>This website is an example</h3>
+            <p>One page, written from scratch: no page builder, no trackers and nothing loaded from anyone else.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ HOW IT WORKS ============================ -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="shead">
+          <h2 id="how-title">From “this keeps going wrong” to handed over.</h2>
+        </div>
+
+        <div class="how">
+          <ol class="timeline">
+            <li>
+              <span class="timeline__n" aria-hidden="true">01</span>
+              <div>
+                <h3>Scope check</h3>
+                <p>Tell me what’s not working, on a call or in writing. It costs nothing, and if a free setting or a simple list would fix it, I’ll say so.</p>
+              </div>
+            </li>
+            <li>
+              <span class="timeline__n" aria-hidden="true">02</span>
+              <div>
+                <h3>Written scope, fixed price</h3>
+                <p>A short document: what I’ll do, what I won’t, what I need from you and what “done” looks like.</p>
+              </div>
+            </li>
+            <li>
+              <span class="timeline__n" aria-hidden="true">03</span>
+              <div>
+                <h3>Build and test</h3>
+                <p>I build it, then test it the way your customers and your team will use it, including what happens when something fails.</p>
+              </div>
+            </li>
+            <li>
+              <span class="timeline__n" aria-hidden="true">04</span>
+              <div>
+                <h3>Handover</h3>
+                <p>You get the instructions and the checks I ran. The logins stay yours and anything that doesn’t match the scope gets put right.</p>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="paper" aria-labelledby="paper-caption">
+            <div class="paper__stack">
+              <div class="paper__sheet paper__sheet--back" aria-hidden="true"></div>
+              <div class="paper__sheet">
+                <div class="paper__head"><span>Scope of work</span> <span>Page 1 of 1</span></div>
+                <p class="paper__title">Enquiry form and follow-up</p>
+                <p class="paper__label">Included</p>
+                <ul class="ticks">
+                  <li>One form feeding one system</li>
+                  <li>An owner, status and next step on every enquiry</li>
+                  <li>Two follow-up messages you’ve approved</li>
+                </ul>
+                <p class="paper__label">Not included</p>
+                <ul class="crosses">
+                  <li>Lead generation or sales promises</li>
+                  <li>Moving your whole customer database</li>
+                </ul>
+                <p class="paper__label">Done means</p>
+                <ul class="ticks">
+                  <li>A test enquiry reaches the right person</li>
+                  <li>Follow-ups stop when the customer replies</li>
+                </ul>
+                <div class="paper__foot">
+                  <div>
+                    <p class="paper__label">Price</p>
+                    <p class="paper__price">Fixed, in writing</p>
+                  </div>
+                  <span class="paper__stamp"><span class="sr-only">Stamped:&nbsp;</span>Agreed</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="paper__caption" id="paper-caption">An example scope, on one page.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ WHAT CUSTOMERS SAY (switched off) ============================
+         Nothing shows here until you have real words from real customers and their
+         permission to print them. To switch the section on: fill in the three blocks
+         below (delete any you do not need: one or two is fine), then delete the two
+         lines marked DELETE-TO-SWITCH-ON (those two lines only). Keep each one to what
+         the customer actually said. -->
+    <!-- DELETE-TO-SWITCH-ON
+    <section class="section section--tint" id="said" aria-labelledby="said-title">
+      <div class="wrap">
+        <div class="shead">
+          <h2 id="said-title">In their words.</h2>
+        </div>
+        <div class="saids">
+          <div class="said">
+            <blockquote><p>[What the customer said, in their own words. Two or three sentences is plenty.]</p></blockquote>
+            <p class="said__who"><b>[Their name]</b><br>[Their business, their town]<br><span class="said__job">[Which job it was]</span></p>
+          </div>
+          <div class="said">
+            <blockquote><p>[What the customer said, in their own words. Two or three sentences is plenty.]</p></blockquote>
+            <p class="said__who"><b>[Their name]</b><br>[Their business, their town]<br><span class="said__job">[Which job it was]</span></p>
+          </div>
+          <div class="said">
+            <blockquote><p>[What the customer said, in their own words. Two or three sentences is plenty.]</p></blockquote>
+            <p class="said__who"><b>[Their name]</b><br>[Their business, their town]<br><span class="said__job">[Which job it was]</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    DELETE-TO-SWITCH-ON -->
+
+    <!-- ============================ AI, HONESTLY ============================ -->
+    <section class="section section--ink" id="ai" aria-labelledby="ai-title">
+      <div class="wrap">
+        <div class="ai__top">
+          <div class="shead">
+            <h2 id="ai-title">Most small businesses don’t need an AI strategy.</h2>
+            <p class="lede">They need enquiries answered, quotes chased and software that’s set up properly. Sometimes AI helps with that. Often a rule, a template or a setting you already pay for does it better, and I’ll tell you which.</p>
+          </div>
+
+          <!-- The rule this section describes, drawn as a switch: what AI drafts only goes
+               out once a person has approved it. With main.js running, a draft arrives at
+               the open switch and waits there until the visitor presses "You approve"
+               (which main.js turns into a button); only then does it go out. Without the
+               script the drawing simply shows the switch open. -->
+          <figure class="gate" data-gate aria-labelledby="gate-title">
+            <div class="gate__sheet">
+              <div class="gate__bar">
+                <span class="gate__name">Before anything is sent</span>
+                <span class="board__meta" data-gate-meta aria-hidden="true">Waiting for your yes</span>
+              </div>
+              <ol class="gate__line" aria-label="How anything AI drafts reaches a customer">
+                <li class="gate__step"><span class="gate__box"><svg class="i" aria-hidden="true"><use href="#i-form"/></svg>AI drafts it</span><span class="gate__wire" aria-hidden="true"></span></li>
+                <li class="gate__step"><span class="gate__switch"><svg class="gate__lever" viewBox="0 0 72 40" aria-hidden="true" focusable="false"><path d="M0 20H8M64 20H72"/><line class="gate__arm" x1="8" y1="20" x2="64" y2="20"/><circle cx="8" cy="20" r="3.5"/><circle cx="64" cy="20" r="3.5"/></svg><b>You approve<svg class="gate__tick" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" pathLength="1"/></svg></b></span><span class="gate__wire" aria-hidden="true"></span></li>
+                <li class="gate__step gate__step--end"><span class="gate__box"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>It goes out</span></li>
+              </ol>
+              <span id="gate-hint" hidden>Press to approve the draft. Only then does it go out.</span>
+              <p class="sr-only" role="status" data-gate-said></p>
+            </div>
+            <figcaption class="gate__caption"><span class="flow__dim" id="gate-title">Nothing is sent that you haven’t approved</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="ai">
+          <div class="ai__col ai__col--yes">
+            <h3><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg>Where AI earns its place</h3>
+            <ul>
+              <li>Drafting replies and <span class="nb">follow-ups</span> for a person to approve</li>
+              <li>Summarising a long enquiry into the details you need</li>
+              <li>Spotting what’s missing before a quote goes out</li>
+              <li>Turning job notes into a structured first draft</li>
+            </ul>
+          </div>
+          <div class="ai__col ai__col--no">
+            <h3><svg class="i" aria-hidden="true"><use href="#i-cross"/></svg>Where it stays out</h3>
+            <ul>
+              <li>Setting or inventing prices</li>
+              <li>Promising dates or availability</li>
+              <li>Negotiating with your customers</li>
+              <li>Sending anything without a rule you’ve approved</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="ai__rule">Every automated message follows rules you’ve signed off, and stops when a customer replies, objects or says no. If I can’t explain how something works in a sentence, it doesn’t go into your business.</p>
+      </div>
+    </section>
+
+    <!-- ============================ ABOUT ============================ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="about__copy">
+          <h2 id="about-title">One person. <br>Clear promises.</h2>
+          <!-- YOUR PHOTO (switched off until you have one). To switch it on: save a photo
+               of yourself as assets/img/jake.jpg (upright, about 600 by 750 pixels, and
+               under 150 KB so the page stays quick), then delete the two lines marked
+               DELETE-TO-SWITCH-ON (those two lines only). It sits beside these paragraphs. -->
+          <!-- DELETE-TO-SWITCH-ON
+          <div class="portrait">
+            <img src="assets/img/jake.jpg" width="600" height="750" alt="Jake Taylor" loading="lazy" decoding="async">
+          </div>
+          DELETE-TO-SWITCH-ON -->
+          <p>I’m Jake. I run this as a one-person consultancy, on purpose. The person you talk to about the problem is the person who scopes it, builds it, tests it and hands it over.</p>
+          <p>I work with owner-led service businesses, the kind where the owner is on the tools all day and doing the quotes at night. My job is to take one piece of that off your plate and leave you with something your team can run without me.</p>
+        </div>
+
+        <div class="about__where">
+          <p>Based in the Midlands, working with businesses around Nuneaton, Hinckley, Atherstone and Tamworth.</p>
+        </div>
+
+        <div class="principles">
+          <div class="principle">
+            <h3>Plain tools first</h3>
+            <p>If software you already pay for can do the job, I set that up before building anything new.</p>
+          </div>
+          <div class="principle">
+            <h3>You keep the keys</h3>
+            <p>Your domain, accounts and files stay in your name wherever possible. I hand everything over.</p>
+          </div>
+          <div class="principle">
+            <h3>One build at a time</h3>
+            <p>I take on one build at a time, with small jobs fitted around it, so yours gets finished rather than juggled.</p>
+          </div>
+          <div class="principle">
+            <h3>Changes agreed, not assumed</h3>
+            <p>Anything outside the scope gets a written yes or no before I start it. No surprise invoices.</p>
+          </div>
+        </div>
+
+        <div class="kinds">
+          <p class="kinds__label" id="kinds-label">A good fit for</p>
+          <ul aria-labelledby="kinds-label">
+            <li>Landscapers &amp; pavers</li>
+            <li>Fencing installers</li>
+            <li>Cleaning firms</li>
+            <li>Plumbers &amp; heating engineers</li>
+            <li>Electricians</li>
+            <li>Independent garages</li>
+            <li>Valeters &amp; detailers</li>
+            <li>Salons &amp; barbers</li>
+            <li>…and other local firms run by their owner</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FAQ ============================ -->
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="shead">
+          <h2 id="faq-title">Straight answers.</h2>
+          <p class="lede">Something else on your mind? <a class="textlink" href="#contact">Ask me directly.</a></p>
+        </div>
+
+        <!-- The questions sit in two columns on one sheet. To add one, copy a whole
+             <details> … </details> block into either column; move a block from one
+             <div class="faq__col"> to the other to keep the two columns about level.
+             The numbers beside them are counted by the browser. -->
+        <div class="faq">
+          <!-- The strip across the top of the sheet. main.js shows the button, which
+               opens every answer at once (and then closes them again). -->
+          <div class="faq__bar">
+            <span class="faq__name">Questions</span>
+            <button class="faq__all" type="button" hidden>Open all</button>
+          </div>
+          <div class="faq__col">
+            <details>
+              <summary>Do I need to understand AI to work with you?</summary>
+              <p>No. You tell me what’s slipping (enquiries, quotes, admin) and I recommend the simplest fix. Sometimes that involves AI. Often it’s a setting or a template in software you already have.</p>
+            </details>
+            <details>
+              <summary>Who do you work with?</summary>
+              <p>Owner-led service businesses: trades, home services and other local firms, including sole traders buying for their business. I work <span class="nb">business-to-business</span> only.</p>
+            </details>
+            <details>
+              <summary>What will it cost?</summary>
+              <p>Most offers show a fixed price or a “from” price; the rest are quoted after a scope check. The Founding 5 Website costs nothing to build, then £79 a month once you’ve approved it, or £395 paid once. Either way, you get the exact figure, and any <span class="nb">third-party</span> costs you’d pay directly, in writing before you agree to anything.</p>
+            </details>
+            <details>
+              <summary>How does payment work?</summary>
+              <p>For the Founding 5 Website, nothing is paid until you’ve seen the site live and approved it. For other jobs, usually a 50% deposit to reserve the slot, and the balance once you’ve accepted the finished work. The exact terms are set out in your scope.</p>
+            </details>
+            <details>
+              <summary>Do you guarantee more leads or a higher Google ranking?</summary>
+              <p>No, and be wary of anyone who does. I promise the work written in your scope, tested and handed over. What it does for your business depends on things neither of us fully controls.</p>
+            </details>
+          </div>
+          <div class="faq__col">
+            <details>
+              <summary>Will I be tied into a long contract?</summary>
+              <p>No. Most offers are <span class="nb">one-off</span> jobs with a handover. The Founding 5 Website is £79 a month, month to month: cancel any time, and the site, words and domain stay yours.</p>
+            </details>
+            <details>
+              <summary>Who owns the website, accounts and files?</summary>
+              <p>You do. Wherever possible your domain and essential accounts are in your name from the start, and the handover includes logins and recovery instructions.</p>
+            </details>
+            <details>
+              <summary>I already have software and a website. Is that a problem?</summary>
+              <p>It’s a head start. I begin with what you have, and only suggest something new if what you’ve got can’t do the job.</p>
+            </details>
+            <details>
+              <summary>What if something isn’t right after handover?</summary>
+              <p>If the work doesn’t match the agreed scope, I fix it within the fix period written in that scope, and that doesn’t use up your rounds of changes. New ideas after <span class="nb">sign-off</span> are quoted separately, so there are no surprises.</p>
+            </details>
+            <details>
+              <summary>Do you use AI in your own work?</summary>
+              <p>Yes, for drafting, checking and routine steps, and I review everything before it reaches you. Anything shown as a demo or an example is labelled as one.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section class="section section--ink section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <!-- In this order on purpose: on a phone the form comes straight after the
+             introduction, so “Ask for a scope check” lands on it. On a wide screen the
+             stylesheet puts the form on the right and the two text blocks on the left. -->
+        <div class="contact__head">
+          <h2 id="contact-title">Tell me what’s not working.</h2>
+          <p class="contact__lede">A scope check is free. I’ll reply within one working day with whether it’s something I can help with and which offer fits, or a cheaper fix if there is one.</p>
+        </div>
+
+        <!-- data-endpoint: paste your form service’s URL here (one that accepts a JSON POST,
+             such as Formspree) and enquiries are delivered to your inbox. While it is empty,
+             sending opens the visitor’s own email app with the message filled in. -->
+        <form class="form" id="contact-form" aria-label="Enquiry form" action="mailto:jake@bruteeworks.com" method="post" enctype="text/plain" data-endpoint="">
+          <!-- The strip across the top of the sheet, like the board's at the top of the
+               page. It is for show: screen readers are told the same two things by the
+               form's own name and by the steps beside it. -->
+          <div class="form__bar" aria-hidden="true">
+            <span class="form__name">Enquiry form</span>
+            <span class="board__meta board__meta--ok">Reply within one working day</span>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-business">Business name <span>(optional)</span></label>
+              <input id="f-business" name="business" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span>(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-offer">What do you need help with?</label>
+            <select id="f-offer" name="offer">
+              <option value="Not sure yet">Not sure yet, help me choose</option>
+              <option>Founding 5 Website</option>
+              <option>Website &amp; Enquiry-Route Upgrade</option>
+              <option>Enquiry &amp; Quote Follow-up Setup</option>
+              <option>Quiet Customer Email Pack</option>
+              <option>Job-Management Software Setup or Rescue</option>
+              <option>One-Task Starter</option>
+              <option>Quote Preparation &amp; Admin Workflow (register interest)</option>
+              <option>Managed Inbound Call Capture (register interest)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-message">What’s going wrong at the moment?</label>
+            <textarea id="f-message" name="message" required maxlength="4000" placeholder="A few lines is plenty: what happens now, and what you’d like to happen instead…"></textarea>
+          </div>
+          <div class="field field--trap" aria-hidden="true">
+            <label for="f-hp">Leave this field empty</label>
+            <input id="f-hp" name="hp_check" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn--primary btn--block" type="submit" data-label-send="Send my enquiry">Continue in my email app</button>
+          <div class="form__status" id="form-status" role="status" aria-live="polite"></div>
+          <p class="form__note" id="form-note">I’ll only use these details to reply to you. See the <a class="textlink" href="privacy.html">privacy notice</a>.</p>
+        </form>
+
+        <div class="contact__aside">
+          <ol class="next">
+            <li><b>You send a few lines.</b> What happens now, and what you’d like to happen instead.</li>
+            <li><b>I reply within one working day.</b> By email, or by phone if you’ve left a number.</li>
+            <li><b>You get a written scope and a fixed price.</b> Nothing starts until you’ve agreed both.</li>
+          </ol>
+          <ul class="contact__ways">
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>
+              <a href="mailto:jake@bruteeworks.com" data-contact-email>jake@bruteeworks.com</a>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+              <a href="tel:+447366068586">07366&nbsp;068586</a>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+              <a href="#f-phone" data-callback>Prefer to talk? Leave your number and I’ll call you back.</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scope sheet: filled in by main.js when "Full scope" is opened on an offer.
+       Without JavaScript the scope simply expands inside the card instead. -->
+  <dialog class="sheet" id="scope-sheet" aria-labelledby="sheet-title" aria-describedby="sheet-tag">
+    <div class="sheet__head">
+      <div>
+        <p class="tag" id="sheet-tag"></p>
+        <h2 id="sheet-title" tabindex="-1" autofocus></h2>
+      </div>
+      <button class="sheet__close" type="button" aria-label="Close scope details">
+        <svg class="i" aria-hidden="true"><use href="#i-cross"/></svg>
+      </button>
+    </div>
+    <div class="sheet__body" id="sheet-body" tabindex="0" role="region" aria-label="Scope details"></div>
+    <div class="sheet__foot">
+      <p class="price" id="sheet-price"></p>
+      <a class="btn btn--primary" href="#contact-form" id="sheet-ask">Ask about this</a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <!-- Laid out like the title block in the corner of a drawing. -->
+      <div class="titleblock">
+        <div class="titleblock__brand">
+          <a class="brand" href="#top" aria-label="Jake Taylor Automation Consultancy, back to the top of the page">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="7" fill="#ffffff"/>
+              <path d="M9 16.5l4.6 4.6L23 11.5" fill="none" stroke="#ff5c0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand__text"><span class="brand__name">Jake Taylor</span> <span class="brand__sub">Automation Consultancy</span></span>
+          </a>
+          <p class="site-footer__blurb">Practical AI consulting, websites and admin systems for owner-led local firms. Fixed scope, fixed price.</p>
+        </div>
+        <nav class="titleblock__cell" aria-label="Footer">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="#offers">Starting offers</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#ai">AI, honestly</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </nav>
+        <div class="titleblock__cell">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:jake@bruteeworks.com">jake@bruteeworks.com</a></li>
+            <li><a href="tel:+447366068586">07366&nbsp;068586</a></li>
+            <li><a href="#contact">Ask for a scope check</a></li>
+            <li><a href="privacy.html">Privacy notice</a></li>
+          </ul>
+        </div>
+        <dl class="titleblock__meta">
+          <div><dt>Drawn by</dt><dd>Jake Taylor</dd></div>
+          <div><dt>Based</dt><dd>The Midlands</dd></div>
+          <div><dt>Scale</dt><dd>Small jobs, fixed price</dd></div>
+          <div><dt>Sheet</dt><dd>1 of 1</dd></div>
+        </dl>
+        <div class="site-footer__legal">
+          <p>Jake Taylor Automation Consultancy is the trading name of Jake Taylor. 15 Brookwalk, Mancetter, Warwickshire, CV9&nbsp;1QE.</p>
+          <p>© <span data-year>2026</span> Jake Taylor Automation Consultancy <a href="#top">Back to top</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- If this file cannot be fetched, the page takes the “scripts are running” mark off
+       itself again and shows its plain form: menu links in view, no filters. -->
+  <script src="assets/js/main.js" defer onerror="document.documentElement.className=''"></script>
 </body>
 </html>

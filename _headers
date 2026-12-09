@@ -1,0 +1,33 @@
+# Read by Netlify and by Cloudflare Pages when the site is hosted there. (Ordinary Apache
+# hosting reads .htaccess instead and takes no notice of this file.)
+#
+# It sets the same safety headers as .htaccess, and lets browsers keep the typeface and the
+# pictures for the same month. The rest of what .htaccess does (the "page not found" page,
+# sending files squeezed, having browsers ask for changes on every visit) these two hosts do
+# by themselves.
+#
+# Five small safety settings, which change nothing a visitor sees: browsers must not guess at
+# file types; no other website may show this one inside a frame; a site a visitor leaves for
+# is told only this site's address, not which page they were on; this site never asks for the
+# camera, microphone or location; and plug-ins and re-pointed links are shut out.
+# They do NOT stop you adding a form service, a booking widget or visitor statistics later.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+
+# The typeface and the pictures hardly ever change, so browsers may keep them for a month.
+# (The page, the styles and the script are checked for changes on every visit, which is what
+# both of these hosts do by themselves.)
+
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+
+/favicon.ico
+  Cache-Control: public, max-age=2592000
